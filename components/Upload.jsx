@@ -1,47 +1,47 @@
-import Button from "./button";
-
-export default function Upload() {
-    return (
-        <div
-            className="bg-white
-             w-full
-             p-5 
-             rounded-2xl 
-             gap-5 flex 
-             flex-col"
-        >
-
-
-            <div className="text-black  text-xl font-bold">
-                <h1 >Enviar nova foto</h1>
-            </div>
-
-            <div className=" border-2  justify-center h-50 hover:bg-green-100 items-center flex  border-dashed border-gray-400">
-                
-                <div className="flex flex-col justify-center items-center gap-2">
-                    <input
-                        type="file"
-                        placeholder="dasdasdams"
-                        className=" rounded-full bg-green-700 border-2 h-10 w-10">
-                    </input>
-                    <h1 className="text-black font-semibold text-xl">Clique para escolher a imagem</h1>
-                    <p className="text-gray-400">PNG, jPG ou WEBP</p>
-
-                </div>
-            </div>
-
-            <div className="itemes-center w-full  flex justify-between">
-                <input
-                    placeholder="Ex: Gol do titulo! "
-                    className="w-150 h-15 rounded-2xl p-2 text-gray-400 border-2 border-gray-400">
-                </input>
-
-                <Button
-                    textoBotao={'Enviar Imagem'}
-                />
-            </div>
-
-
-        </div>
-    )
+// Este componente roda no navegador (por isso a primeira linha "use client").
+'use client';
+ 
+// useState: guarda a prévia da imagem (a única coisa que muda na tela).
+import { useState } from 'react';
+ 
+export function AreaUpload() {
+  // Endereço temporário da prévia (vazio = nenhuma imagem escolhida ainda).
+  const [previa, setPrevia] = useState('');
+ 
+  // Roda quando o usuário escolhe uma imagem.
+  function aoEscolher(evento) {
+    // Pega a imagem que o usuário escolheu.
+    const arquivo = evento.target.files[0];
+ 
+    // Se escolheu mesmo, cria um endereço temporário só para a prévia.
+    if (arquivo) {
+      setPrevia(URL.createObjectURL(arquivo));
+    }
+  }
+ 
+  return (
+    // O <label> faz a caixa inteira virar clicável (truque simples do HTML).
+    <label className="flex flex-col items-center justify-center min-h-[140px] min-w-[270px] md:w-[70%]  border-2 border-dashed border-slate-300 rounded-[14px] bg-slate-50 p-5 text-center cursor-pointer hover:border-green-700 hover:bg-green-50">
+      {/* Input de arquivo escondido. O name="imagem" é usado no servidor. */}
+      <input
+        type="file"
+        name="imagem"
+        accept="image/*"
+        onChange={aoEscolher}
+        className="hidden"
+      />
+ 
+      {previa ? (
+        // Se já escolheu, mostra a prévia na tela.
+        <img
+          src={previa}
+          alt="Prévia da imagem"
+          className="max-h-[240px] max-w-full rounded-[10px] object-cover"
+        />
+      ) : (
+        // Se ainda não escolheu, mostra o convite.
+        <span className="font-bold text-slate-700">Clique para escolher uma imagem</span>
+      )}
+    </label>
+  );
 }
